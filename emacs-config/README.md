@@ -257,9 +257,10 @@ agent-shell ⇄ `dsh acp`（stdio JSON-RPC / ACP v1）⇄ DSH agent。
 
 > **认证注意**：随附的 headless profile **不使用 GUI 里保存的登录凭据**，只认
 > `DEEPSEEK_API_KEY`（启动环境 / 当前目录 `.env` / `$DSH_HOME/.env`）。
-> 只有网页登录、没有 API key 时，`C-c a a` 会失败但 `C-c a t`（TUI）正常。
-> 想让 headless 用已保存的凭据，在 `$DSH_HOME/profiles/headless/cordis.patch.yml` 里恢复
-> `credentials` / `authorization` / `deepseek-account` 三行（见 dsh-headless 文档）。
+> 本机已按官方建议在 `$DSH_HOME/profiles/headless/cordis.patch.yml` 里恢复
+> `credentials` / `authorization` / `deepseek-account` 三行，并把默认模型改成
+> `deepseek-account` 路由，所以 `C-c a a` 直接复用网页登录的账号凭据，不需要 API key。
+> token 过期时会报 `ACCOUNT_SIGN_IN_REQUIRED`，去网页重新登录即可；想回到随附行为就把该文件恢复成 `[]`。
 
 ## 外部工具
 

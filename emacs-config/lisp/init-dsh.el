@@ -54,6 +54,12 @@ term   —— Emacs 自带 ansi-term，宽字符与复杂转义支持较弱（�
   "是否在 *dsh* 缓冲里显示模型的推理内容（灰色）。"
   :type 'boolean)
 
+(defcustom dsh-strip-socks-proxy t
+  "非 nil 时启动 dsh 前从子进程环境里去掉 ALL_PROXY/all_proxy。
+Node 的 undici 不支持 SOCKS 代理，留着只会让 dsh 每轮打印一条警告；
+HTTP(S)_PROXY 仍然生效，走正常代理。"
+  :type 'boolean)
+
 (defcustom dsh-default-directory nil
   "dsh 的工作目录；nil 表示继承当前 buffer 的 `default-directory'。
 决定 agent 能看到的文件范围与 .env 查找位置。"
@@ -181,13 +187,23 @@ term   —— Emacs 自带 ansi-term，宽字符与复杂转义支持较弱（�
       (setq dsh--input-start nil)
       (dsh--run-task text))))
 
+(defun dsh--clean-environment ()
+  "去掉 ALL_PROXY/all_proxy 的进程环境副本（Node 不支持 SOCKS）。"
+  (if dsh-strip-socks-proxy
+      (let ((case-fold-search t))
+        (seq-remove (lambda (entry)
+                      (string-match-p "\\`all_proxy=" entry))
+                    process-environment))
+    process-environment))
+
 (defun dsh--run-task (prompt)
   "启动一次 headless 任务 PROMPT。"
   (let* ((dir (or dsh-default-directory default-directory))
          (default-directory dir)
+         (process-environment (dsh--clean-environment))
          (args (append (list dsh-executable
                              "--profile" dsh-profile
-                             "headless" "--json")
+                             "--json")
                        (when dsh--session (list "--session-id" dsh--session))
                        dsh-extra-args
                        (list "-")))

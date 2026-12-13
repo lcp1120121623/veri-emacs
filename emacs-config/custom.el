@@ -7,7 +7,8 @@
  '(column-number-mode t)
  '(custom-enabled-themes '(leuven-dark))
  '(font-use-system-font t)
- '(package-selected-packages '(agent-shell cape corfu eat treemacs verilog-ext vhdl-ext))
+ '(package-selected-packages
+   '(agent-shell cape corfu eat swoop treemacs verilog-ext vhdl-ext))
  '(tool-bar-mode nil))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
