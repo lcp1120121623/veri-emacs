@@ -20,6 +20,8 @@ Emacs 31.1（`../AppEmacs`）的独立配置目录，**不影响** `~/.emacs.d`�
 emacs --init-directory=~/LCP_LAB_0/veri-emacs/emacs-config blink.sv
 ```
 
+启动后左侧会自动显示 treemacs 文件树（见下文「目录树」），焦点仍留在打开的文件上。
+
 ## 目录
 
 ```
@@ -30,7 +32,7 @@ emacs-config/
 │   ├── init-base.el        通用编辑体验（UTF-8、行号、备份、which-key）
 │   ├── init-packages.el    插件清单与自动安装
 │   ├── init-completion.el  corfu + cape + yasnippet
-│   ├── init-tree.el        treemacs 目录树（C-c d 前缀）
+│   ├── init-tree.el        treemacs 目录树（C-c d 前缀，启动自动显示）
 │   ├── init-markdown.el    Markdown 预览（C-c m 前缀，marked + 内嵌 WebKit）
 │   ├── init-tools.el       verible / verilator / iverilog / gtkwave / ctags 封装
 │   ├── init-hdl.el         verilog-mode / verilog-ts-mode / verilog-ext / VHDL / eglot / apheleia / flymake
@@ -63,7 +65,7 @@ emacs-config/
 | `C-c f w` | `fpga-gtkwave` | 打开波形（.vcd/.fst/.ghw） |
 | `C-c f g` | `fpga-ctags-generate` | 生成 TAGS |
 | `C-c f p` | `fpga-copy-file-path` | 复制当前文件绝对路径（`C-u C-c f p` 复制所在目录） |
-| `C-c d t` | `treemacs` | 打开/关闭左侧目录树（第一次会问一次 Project root，默认当前目录） |
+| `C-c d t` | `treemacs` | 打开/关闭左侧目录树（启动时已自动打开） |
 | `C-c d f` | `treemacs-find-file` | 在树里定位当前文件 |
 | `C-c d p` | `treemacs-add-and-display-current-project` | 把当前工程加进树并显示 |
 | `C-c d s` | `treemacs-select-window` | 跳到目录树窗口 |
@@ -89,7 +91,11 @@ Vivado 的报错（`ERROR: [Synth 8-439] ... [file.v:12]`）在 `*compilation*` 
 
 ## 目录树
 
-左侧常驻文件树用 `treemacs`（`C-c d t` 开关，`q` 关掉），只在第一次打开时才加载，不拖慢启动。
+左侧常驻文件树用 `treemacs`：**打开 Emacs 就自动显示**（`C-c d t` 开关，`q` 关掉）。
+启动时恢复上次的 workspace；第一次运行（还没有持久化记录）直接用当前文件所在的工程根，
+没有文件就用启动目录，不再弹「Project root」询问。当前文件在主窗口，焦点不会被侧栏抢走。
+守护进程（`--daemon`）下不在守护进程启动时开树，而是每个客户端 frame 建好后自动带上。
+
 默认跟随当前文件（`treemacs-follow-mode`）、文件变动自动刷新、按 git 状态着色；
 `.Xil/`、`xsim.dir/`、`*.jou`、`*.log`、`*.dcp` 等综合/仿真产物被隐藏
 （规则在 `init-tree.el` 的 `fpga-treemacs-ignore-artifact-p`），工程目录不会一打开就上百个文件。
@@ -98,7 +104,8 @@ Vivado 的报错（`ERROR: [Synth 8-439] ... [file.v:12]`）在 `*compilation*` 
 只是临时翻目录不必开侧栏，内置 dired 更快：`C-x C-j` 跳到当前文件所在目录，`i` 在光标处
 插入子目录（同一个 buffer 里成树），`$` / `M-$` 折叠，`^` 回上级。
 
-想启动时就带树，在 `init.el` 末尾加 `(treemacs-start-on-boot)`。
+想恢复按需加载，把 `fpga-treemacs-start-on-boot` 设为 `nil`（`M-x customize-variable` 或写进
+`custom.el`），之后第一次按 `C-c d t` 才加载 treemacs。
 
 ## Markdown 预览
 
