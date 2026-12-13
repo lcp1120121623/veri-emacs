@@ -1,0 +1,14 @@
+# name: module
+# key: mod
+# --
+module ${1:name} #(
+    parameter int unsigned ${2:WIDTH} = ${3:8}
+) (
+    input  logic ${4:clk},
+    input  logic ${5:rst_n},${6:
+    output logic [$2-1:0] ${7:dout}}
+);
+
+  ${0}
+
+endmodule

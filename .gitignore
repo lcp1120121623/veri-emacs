@@ -1,0 +1,25 @@
+# ---- 构建产物 / 大二进制（不入库，可重新生成）----
+/AppEmacs/
+/emacs-31.1/
+/emacs-31.1.tar.xz
+/tools/
+/.cache/
+/build-helpers/*.log
+
+# ---- Emacs 运行时状态 ----
+/emacs-config/elpa/
+/emacs-config/eln-cache/
+/emacs-config/tree-sitter/
+/emacs-config/history
+/emacs-config/places.eld
+/emacs-config/recentf.eld
+/emacs-config/auto-save-list/
+/emacs-config/.cache/
+/emacs-config/agent/
+/emacs-config/agent-shell/
+/emacs-config/markdown/
+
+# ---- 编辑器备份 ----
+*~
+\#*\#
+.#*

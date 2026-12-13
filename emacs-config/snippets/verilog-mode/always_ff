@@ -1,0 +1,10 @@
+# name: always_ff
+# key: aff
+# --
+always_ff @(posedge ${1:clk} or negedge ${2:rst_n}) begin
+    if (!${2:rst_n}) begin
+        ${3:q} <= '0;
+    end else begin
+        ${0}
+    end
+end

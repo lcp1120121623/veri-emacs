@@ -1,0 +1,15 @@
+#!/bin/bash
+# Emacs 31.1 + FPGA/Verilog 配置启动器
+#   fpga-emacs              启动 GUI
+#   fpga-emacs file.sv      打开文件
+#   fpga-emacs -nw file.sv  终端模式
+#   fpga-emacs --daemon     守护进程（配合 emacsclient -c）
+set -e
+EMACS="/home/lcp/LCP_LAB_0/veri-emacs/AppEmacs/bin/emacs"
+CONFIG="/home/lcp/LCP_LAB_0/veri-emacs/emacs-config"
+
+# Verible 工具链（lint / format / 语言服务器）
+VERIBLE_BIN="/home/lcp/LCP_LAB_0/veri-emacs/tools/verible/bin"
+[ -d "$VERIBLE_BIN" ] && export PATH="$VERIBLE_BIN:$PATH"
+
+exec "$EMACS" --init-directory="$CONFIG" "$@"

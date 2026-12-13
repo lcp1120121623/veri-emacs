@@ -1,0 +1,4 @@
+# name: AUTOINST
+# key: ai
+# --
+${1:u_${2:inst}} (/*AUTOINST*/);
